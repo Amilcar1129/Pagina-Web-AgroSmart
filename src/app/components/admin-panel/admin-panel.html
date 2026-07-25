@@ -1,0 +1,38 @@
+<div class="admin-panel">
+  <h2>Panel de Administración - Galería</h2>
+
+  <div class="formulario">
+    <mat-form-field appearance="outline">
+      <mat-label>Título</mat-label>
+      <input matInput [(ngModel)]="titulo" name="titulo">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput [(ngModel)]="descripcion" name="descripcion"></textarea>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Categoría</mat-label>
+      <input matInput [(ngModel)]="categoria" name="categoria">
+    </mat-form-field>
+
+    <input type="file" (change)="onFileSelected($event)" accept="image/*">
+    <mat-checkbox [(ngModel)]="destacada" name="destacada">Destacar</mat-checkbox>
+
+    <button mat-raised-button color="primary" (click)="subirImagen()" [disabled]="loading">
+      {{ loading ? 'Subiendo...' : 'Subir imagen' }}
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="mensaje">{{ mensaje }}</div>
+
+  <div class="lista">
+    <div *ngFor="let img of imagenes" class="item">
+      <img [src]="img.imagen_url" [alt]="img.titulo">
+      <div class="info">
+        <strong>{{ img.titulo }}</strong>
+        <span>{{ img.descripcion }}</span>
+      </div>
+      <button mat-icon-button color="warn" (click)="eliminarImagen(img.id)">🗑️</button>
+    </div>
+  </div>
+</div>

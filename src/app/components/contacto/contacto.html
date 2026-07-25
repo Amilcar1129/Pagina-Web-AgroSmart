@@ -1,0 +1,27 @@
+<section class="contacto">
+  <div class="container">
+    <h2>Contacto</h2>
+    <p class="subtitle">¿Quieres proponer una alianza o saber más? Escríbenos.</p>
+
+    <form (ngSubmit)="onSubmit()" #form="ngForm" class="contact-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre completo</mat-label>
+        <input matInput [(ngModel)]="formData.nombre" name="nombre" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput type="email" [(ngModel)]="formData.email" name="email" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Mensaje</mat-label>
+        <textarea matInput rows="4" [(ngModel)]="formData.mensaje" name="mensaje" required></textarea>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Enviar mensaje</button>
+    </form>
+
+    <div *ngIf="enviado" class="success">✅ Mensaje enviado correctamente</div>
+  </div>
+</section>

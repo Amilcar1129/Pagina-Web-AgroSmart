@@ -1,0 +1,9 @@
+section {
+  padding: 4rem 0;
+  scroll-margin-top: 70px; // Ajusta según altura del navbar fijo
+}
+
+// Alternar fondos para mejor contraste
+section:nth-child(even) {
+  background-color: #f8f9fa;
+}

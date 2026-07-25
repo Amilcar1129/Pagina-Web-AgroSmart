@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+// Reset y base
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  padding-top: 70px; // Espacio para el navbar fijo
+  color: #333;
+}
+
+// Contenedor responsivo
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// Clases utilitarias
+.text-green { color: #2e7d32; }
+.bg-light-gray { background-color: #f8f9fa; }

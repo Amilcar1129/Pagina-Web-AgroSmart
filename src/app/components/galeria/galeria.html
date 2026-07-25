@@ -1,0 +1,26 @@
+<section class="galeria">
+  <div class="container">
+    <h2>Galería de Imágenes</h2>
+    <p class="subtitle">Conoce el trabajo en campo de AgroSmart</p>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Cargando imágenes...</p>
+    </div>
+
+    <div *ngIf="!loading && imagenes.length > 0" class="grid">
+      <div class="grid-item" *ngFor="let img of imagenes">
+        <img [src]="getImageUrl(img.imagen_url)" [alt]="img.titulo || 'Imagen de AgroSmart'" loading="lazy" (error)="onImgError($event)">
+        <div class="debug-url">{{ getImageUrl(img.imagen_url) }}</div>
+        <div class="info">
+          <h4>{{ img.titulo }}</h4>
+          <p>{{ img.descripcion }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && imagenes.length === 0" class="no-data">
+      <p>No hay imágenes disponibles en la galería.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<section class="estadisticas">
+  <div class="container">
+    <h2>Indicadores agro-socioeconómicos</h2>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Cargando datos...</p>
+    </div>
+
+    <div *ngIf="!loading && stats" class="content">
+      <div class="kpi-grid">
+        <mat-card class="kpi-card">
+          <div class="kpi-value">{{ stats.comunidades }}</div>
+          <div class="kpi-label">Comunidades</div>
+        </mat-card>
+        <mat-card class="kpi-card">
+          <div class="kpi-value">{{ stats.agricultores | number }}</div>
+          <div class="kpi-label">Agricultores</div>
+        </mat-card>
+        <mat-card class="kpi-card">
+          <div class="kpi-value">{{ stats.hectareas | number:'1.1-1' }}</div>
+          <div class="kpi-label">Hectáreas</div>
+        </mat-card>
+        <mat-card class="kpi-card">
+          <div class="kpi-value">{{ stats.cantones }}</div>
+          <div class="kpi-label">Cantones</div>
+        </mat-card>
+      </div>
+
+      <div class="chart-container" *ngIf="stats.hectareasPorCanton.length > 0">
+        <canvas baseChart
+          [data]="barChartData"
+          [options]="barChartOptions"
+          [type]="barChartType">
+        </canvas>
+      </div>
+      <p *ngIf="stats.hectareasPorCanton.length === 0" class="no-data">
+        No hay datos suficientes para la gráfica.
+      </p>
+    </div>
+  </div>
+</section>

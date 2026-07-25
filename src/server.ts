@@ -41,9 +41,15 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => {
+      if (response) {
+        writeResponseToNodeResponse(response, res);
+      } else if (req.headers.accept?.includes('text/html')) {
+        res.sendFile(join(browserDistFolder, 'index.html'));
+      } else {
+        next();
+      }
+    })
     .catch(next);
 });
 

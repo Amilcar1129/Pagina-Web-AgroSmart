@@ -1,0 +1,26 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1050;
+  background-color: white;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 0.8rem 0;
+
+  .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1b5e20;
+  }
+
+  .nav-link {
+    color: #333;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #2e7d32;
+    }
+  }
+}
